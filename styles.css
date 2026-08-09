@@ -1,17 +1,18 @@
 :root {
-  --primary: #d7a93a;
-  --primary-dark: #f3d37a;
-  --secondary: #7b3ff2;
-  --accent: #f4c95d;
-  --ink: #f7f0df;
-  --muted: #c9bfa7;
-  --line: rgba(244, 201, 93, 0.24);
-  --soft: #140f1d;
-  --black: #08070a;
-  --panel: #111015;
+  /* Brand Color Palette: Medical Blue & Trust Navy */
+  --primary: #0066cc; /* Professional Medical/Tech Blue */
+  --primary-dark: #004b99; /* Deeper blue for headings/accents */
+  --secondary: #0e2238; /* Deep Navy for structural elements */
+  --accent: #25d366; /* Modern Green (Submit Inquiry Color) */
+  --ink: #1e293b; /* Dark Slate for primary body text */
+  --muted: #475569; /* Muted Slate for secondary text */
+  --line: #e2e8f0; /* Subtle borders */
+  --soft: #f8fafc; /* Light gray for alternating sections */
+  --black: #ffffff; /* Base page background (Clean White) */
+  --panel: #ffffff; /* Card/Container background */
   --white: #ffffff;
-  --shadow: 0 18px 45px rgba(0, 0, 0, 0.38);
-  --radius: 8px;
+  --shadow: 0 10px 30px rgba(14, 34, 56, 0.08); /* Clean modern shadow */
+  --radius: 10px;
 }
 
 * {
@@ -24,7 +25,14 @@ html {
 
 body {
   margin: 0;
-  font-family: "Segoe UI", Arial, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family:
+    "Segoe UI",
+    Arial,
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
   color: var(--ink);
   background: var(--black);
   line-height: 1.6;
@@ -47,6 +55,7 @@ textarea {
   font: inherit;
 }
 
+/* Header */
 .site-header {
   position: sticky;
   top: 0;
@@ -55,10 +64,11 @@ textarea {
   grid-template-columns: auto 1fr auto;
   align-items: center;
   gap: 28px;
-  padding: 10px clamp(18px, 5vw, 72px);
-  background: rgba(8, 7, 10, 0.94);
+  padding: 12px clamp(18px, 5vw, 72px);
+  background: rgba(255, 255, 255, 0.96);
   border-bottom: 1px solid var(--line);
   backdrop-filter: blur(16px);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
 }
 
 .logo {
@@ -66,7 +76,7 @@ textarea {
   align-items: center;
   gap: 10px;
   font-weight: 900;
-  color: var(--primary);
+  color: var(--secondary);
   white-space: nowrap;
 }
 
@@ -75,8 +85,8 @@ textarea {
   height: 48px;
   object-fit: contain;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.08);
-  box-shadow: 0 0 0 1px rgba(244, 201, 93, 0.28);
+  background: #f1f5f9;
+  box-shadow: 0 0 0 1px var(--line);
 }
 
 .logo-mark {
@@ -86,7 +96,7 @@ textarea {
   place-items: center;
   border-radius: 8px;
   color: var(--white);
-  background: var(--secondary);
+  background: var(--primary);
   font-size: 0.88rem;
 }
 
@@ -94,59 +104,66 @@ textarea {
   display: flex;
   justify-content: center;
   gap: clamp(14px, 2vw, 28px);
-  font-weight: 800;
+  font-weight: 700;
   color: var(--ink);
 }
 
 .main-nav a {
   padding: 8px 0;
+  transition: color 0.2s ease;
 }
 
 .main-nav a:hover,
 .text-link:hover {
-  color: var(--secondary);
+  color: var(--primary);
 }
 
+/* Buttons */
 .header-whatsapp,
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-height: 46px;
-  padding: 12px 18px;
+  padding: 12px 20px;
   border: 0;
   border-radius: 8px;
   font-weight: 800;
   cursor: pointer;
-  transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    background 180ms ease;
 }
 
 .header-whatsapp,
 .btn-whatsapp {
-  color: #120c03;
+  color: var(--white);
   background: var(--accent);
 }
 
 .btn-primary {
-  color: #120c03;
-  background: var(--primary);
+  background-color: #ffb703;
+  color: #0e2238;
 }
-
+.btn-primary:hover {
+  background-color: #ffa200;
+}
 .btn-secondary {
-  color: var(--white);
-  background: var(--secondary);
+  background-color: #e63946;
+  color: #ffffff;
 }
 
 .btn-light {
-  color: var(--primary);
-  background: rgba(255, 255, 255, 0.08);
+  background-color: #ffffff;
+  color: #0e2238;
   border: 1px solid var(--line);
 }
 
 .btn:hover,
 .header-whatsapp:hover {
   transform: translateY(-1px);
-  box-shadow: 0 14px 26px rgba(215, 169, 58, 0.2);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
 }
 
 .menu-toggle {
@@ -155,7 +172,7 @@ textarea {
   height: 44px;
   border: 1px solid var(--line);
   border-radius: 8px;
-  background: var(--panel);
+  background: var(--soft);
 }
 
 .menu-toggle span {
@@ -163,19 +180,18 @@ textarea {
   width: 20px;
   height: 2px;
   margin: 4px auto;
-  background: var(--primary);
+  background: var(--secondary);
 }
 
+/* Hero Section - Updated with Submit Inquiry Accent Color Background */
 .hero {
-  min-height: 610px;
+  min-height: 580px;
   display: grid;
-  align-items: start;
+  align-items: center;
   justify-items: center;
-  padding: 64px clamp(18px, 6vw, 88px) 74px;
+  padding: 80px clamp(18px, 6vw, 88px) 80px;
   color: var(--white);
-  background:
-    linear-gradient(90deg, rgba(8, 7, 10, 0.95), rgba(28, 18, 42, 0.78), rgba(8, 7, 10, 0.5)),
-    url("https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1800&q=80") center/cover;
+  background: var(--primary);
 }
 
 .hero-content {
@@ -184,31 +200,38 @@ textarea {
   text-align: center;
 }
 
+/* Eyebrow - Updated for higher visibility, bolder font, and prominent color */
 .eyebrow {
-  margin: 0 0 14px;
+  margin: 0 0 16px;
   color: var(--primary);
   font-weight: 900;
   text-transform: uppercase;
-  letter-spacing: 0;
-  font-size: 0.78rem;
+  letter-spacing: 1px;
+  font-size: clamp(0.95rem, 1.2vw, 1.1rem);
+}
+#wagone {
+  color: white;
 }
 
 .hero h1 {
   margin: 0 auto;
   max-width: 1050px;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(2.6rem, 5vw, 4.25rem);
-  font-weight: 700;
-  line-height: 1.08;
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 800;
+  line-height: 1.15;
   text-wrap: balance;
 }
 
 .hero-subtitle {
   max-width: 1120px;
-  margin: 18px auto 0;
-  color: rgba(255, 255, 255, 0.9);
-  font-size: clamp(1rem, 1.45vw, 1.18rem);
-  line-height: 1.75;
+  margin: 20px auto 0;
+  color: rgba(255, 255, 255, 0.95);
+  font-size: clamp(1.05rem, 1.45vw, 1.2rem);
+  line-height: 1.7;
 }
 
 .hero-actions {
@@ -216,9 +239,10 @@ textarea {
   flex-wrap: wrap;
   justify-content: center;
   gap: 14px;
-  margin-top: 26px;
+  margin-top: 32px;
 }
 
+/* Sections & Typography */
 .section,
 .page-section {
   padding: 82px clamp(18px, 6vw, 88px);
@@ -230,22 +254,22 @@ textarea {
 
 .section-heading {
   max-width: 760px;
-  margin: 0 auto 34px;
+  margin: 0 auto 38px;
   text-align: center;
 }
 
 h2 {
   margin: 0;
-  color: var(--primary);
-  font-size: clamp(2rem, 4vw, 3.35rem);
-  line-height: 1.12;
+  color: var(--secondary);
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.2;
 }
 
 h3 {
   margin: 0 0 10px;
   color: var(--primary-dark);
-  font-size: 1.18rem;
-  line-height: 1.25;
+  font-size: 1.25rem;
+  line-height: 1.3;
 }
 
 p {
@@ -257,11 +281,12 @@ p {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
+/* Grids & Cards */
 .service-grid,
 .card-grid,
 .hospital-grid {
   display: grid;
-  gap: 22px;
+  gap: 24px;
   max-width: 1180px;
   margin: 0 auto;
 }
@@ -278,8 +303,17 @@ p {
 .form-panel {
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.02)), var(--panel);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.service-card:hover,
+.hospital-card:hover {
+  border-color: rgba(0, 102, 204, 0.3);
+  transform: translateY(-2px);
 }
 
 .large-card {
@@ -293,8 +327,8 @@ p {
   height: 58px;
   margin-bottom: 24px;
   place-items: center;
-  border-radius: 8px;
-  background: rgba(244, 201, 93, 0.13);
+  border-radius: 12px;
+  background: #e0f2fe;
   color: var(--primary);
   font-size: 1.7rem;
 }
@@ -308,9 +342,10 @@ p {
   display: inline-flex;
   margin-top: 12px;
   color: var(--primary);
-  font-weight: 900;
+  font-weight: 700;
 }
 
+/* Page Hero */
 .page-hero {
   display: grid;
   grid-template-columns: minmax(0, 0.95fr) minmax(320px, 0.75fr);
@@ -321,7 +356,7 @@ p {
 }
 
 .page-hero p {
-  font-size: 1.18rem;
+  font-size: 1.15rem;
 }
 
 .page-hero img {
@@ -336,9 +371,10 @@ p {
   max-width: 900px;
   margin: 0 auto 32px;
   text-align: center;
-  font-size: 1.08rem;
+  font-size: 1.1rem;
 }
 
+/* Forms & Inputs */
 .form-panel {
   max-width: 1180px;
   margin: 46px auto 0;
@@ -355,19 +391,22 @@ p {
 label {
   display: grid;
   gap: 7px;
-  color: var(--primary-dark);
-  font-weight: 800;
+  color: var(--secondary);
+  font-weight: 700;
 }
 
 input,
 select,
 textarea {
   width: 100%;
-  border: 1px solid rgba(244, 201, 93, 0.32);
+  border: 1px solid var(--line);
   border-radius: 8px;
-  padding: 12px 13px;
+  padding: 12px 14px;
   color: var(--ink);
-  background: #0c0b10;
+  background: #ffffff;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 textarea {
@@ -377,8 +416,9 @@ textarea {
 input:focus,
 select:focus,
 textarea:focus {
-  outline: 3px solid rgba(244, 201, 93, 0.18);
-  border-color: var(--accent);
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.15);
 }
 
 .full-width,
@@ -390,19 +430,20 @@ textarea:focus {
 .notice {
   margin: 0;
   padding: 14px;
-  border-left: 4px solid var(--secondary);
-  background: rgba(123, 63, 242, 0.14);
-  color: var(--ink);
-  font-weight: 700;
+  border-left: 4px solid var(--primary);
+  background: #f0f7ff;
+  color: var(--secondary);
+  font-weight: 600;
 }
 
 .form-status {
   min-height: 24px;
   margin: 0;
-  color: var(--accent);
-  font-weight: 900;
+  color: var(--primary);
+  font-weight: 700;
 }
 
+/* Hospital Cards */
 .hospital-grid {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
@@ -422,10 +463,11 @@ textarea:focus {
 }
 
 .meta {
-  color: var(--secondary);
-  font-weight: 900;
+  color: var(--primary);
+  font-weight: 700;
 }
 
+/* Layout Variations */
 .split-layout,
 .steps-layout,
 .contact-section {
@@ -484,7 +526,7 @@ textarea:focus {
   border-radius: 8px;
   color: var(--white);
   background: var(--primary);
-  font-weight: 900;
+  font-weight: 800;
 }
 
 .steps span {
@@ -516,13 +558,14 @@ textarea:focus {
   padding: 30px;
 }
 
+/* Footer */
 .site-footer {
   display: grid;
   grid-template-columns: 1.25fr repeat(3, minmax(0, 1fr));
   gap: 34px;
-  padding: 56px clamp(18px, 6vw, 88px) 28px;
-  color: rgba(255, 255, 255, 0.86);
-  background: #050406;
+  padding: 64px clamp(18px, 6vw, 88px) 32px;
+  color: #94a3b8;
+  background: var(--secondary);
 }
 
 .site-footer .logo,
@@ -533,13 +576,13 @@ textarea:focus {
 
 .site-footer p {
   max-width: 360px;
-  color: rgba(255, 255, 255, 0.72);
+  color: #cbd5e1;
 }
 
 .site-footer > div:not(.footer-brand) {
   display: grid;
   align-content: start;
-  gap: 10px;
+  gap: 12px;
 }
 
 .socials {
@@ -550,13 +593,21 @@ textarea:focus {
 
 .socials a {
   display: grid;
-  width: 34px;
-  height: 34px;
+  width: 36px;
+  height: 36px;
   place-items: center;
-  border: 1px solid rgba(255, 255, 255, 0.32);
+  border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 8px;
-  font-size: 0.78rem;
-  font-weight: 900;
+  font-size: 0.85rem;
+  font-weight: 700;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.socials a:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--white);
 }
 
 .footer-bottom {
@@ -564,26 +615,34 @@ textarea:focus {
   display: flex;
   justify-content: space-between;
   gap: 18px;
-  padding-top: 24px;
-  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  padding-top: 28px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 0.9rem;
 }
 
+/* Floating WhatsApp Button */
 .floating-whatsapp {
   position: fixed;
   right: 22px;
   bottom: 22px;
   z-index: 30;
   display: grid;
-  width: 62px;
-  height: 62px;
+  width: 60px;
+  height: 60px;
   place-items: center;
   border-radius: 50%;
   color: var(--white);
-  background: var(--accent);
-  box-shadow: 0 14px 28px rgba(12, 86, 63, 0.28);
+  background: #25d366;
+  box-shadow: 0 10px 25px rgba(37, 211, 102, 0.35);
   font-weight: 900;
+  transition: transform 0.2s ease;
 }
 
+.floating-whatsapp:hover {
+  transform: scale(1.08);
+}
+
+/* Mobile & Tablet Responsive Media Queries */
 @media (max-width: 980px) {
   .site-header {
     grid-template-columns: auto auto;
@@ -654,17 +713,17 @@ textarea:focus {
 
   .hero {
     min-height: auto;
-    padding: 42px 18px 54px;
+    padding: 50px 18px 60px;
   }
 
   .hero h1 {
-    font-size: clamp(2.25rem, 12vw, 3.2rem);
-    line-height: 1.08;
+    font-size: clamp(2rem, 10vw, 2.8rem);
+    line-height: 1.15;
   }
 
   .hero-subtitle {
     margin-top: 16px;
-    line-height: 1.65;
+    line-height: 1.6;
   }
 
   .hero-actions,
@@ -674,7 +733,7 @@ textarea:focus {
 
   .section,
   .page-section {
-    padding: 58px 18px;
+    padding: 50px 18px;
   }
 
   .card-grid,
